@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "generated_at": "2026-12-08T17:12:55Z",
+  "python": "3.13.15",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "dataset_seed": 20261208
+ },
+ "planners": {
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "simulated": false,
+  "label": "Amazon Bedrock Converse, us.anthropic.claude-sonnet-4-6",
+  "region": "us-west-2",
+  "note": "Real model calls, temperature 0, one run per task. Token counts and per-call latency are as reported by Bedrock. Latency for the parallel strategies is the critical path over measured per-call latencies (calls were issued serially); latency_serial_ms is the measured serial total. Tool latency is the same mock constant as in the scripted run.",
+  "price_usd_per_1m_tokens": {
+   "input": 3.0,
+   "output": 15.0
+  },
+  "tasks": 8,
+  "task_ids": [
+   "t000",
+   "t006",
+   "t012",
+   "t018",
+   "t024",
+   "t030",
+   "t036",
+   "t042"
+  ],
+  "tasks_requested": 30,
+  "stopped_by_budget": false,
+  "stopped_by_time_limit": true,
+  "budget_usd": 2.0,
+  "total_cost_usd": 0.3085,
+  "strategies": {
+   "react": {
+    "tasks": 8,
+    "success": 8,
+    "success_rate": 1.0,
+    "llm_calls_mean": 6.125,
+    "llm_failures_total": 0,
+    "tool_calls_mean": 5.125,
+    "steps_mean": 11.25,
+    "input_tokens_mean": 3243.0,
+    "output_tokens_mean": 359.125,
+    "cost_usd_mean": 0.015116,
+    "cost_usd_total": 0.1209,
+    "latency_ms": {
+     "n": 8,
+     "mean": 8396.126,
+     "p50": 7206.295,
+     "p95": 14492.98,
+     "max": 16503.03
+    },
+    "latency_serial_ms": {
+     "n": 8,
+     "mean": 8396.126,
+     "p50": 7206.295,
+     "p95": 14492.98,
+     "max": 16503.03
+    }
+   },
+   "planner_executor": {
+    "tasks": 8,
+    "success": 8,
+    "success_rate": 1.0,
+    "llm_calls_mean": 1.0,
+    "llm_failures_total": 0,
+    "tool_calls_mean": 5.125,
+    "steps_mean": 6.125,
+    "input_tokens_mean": 404.75,
+    "output_tokens_mean": 207.125,
+    "cost_usd_mean": 0.004321,
+    "cost_usd_total": 0.0346,
+    "latency_ms": {
+     "n": 8,
+     "mean": 1716.089,
+     "p50": 1520.27,
+     "p95": 2714.314,
+     "max": 3217.89
+    },
+    "latency_serial_ms": {
+     "n": 8,
+     "mean": 1763.589,
+     "p50": 1580.27,
+     "p95": 2781.559,
+     "max": 3277.89
+    }
+   },
+   "reflection": {
+    "tasks": 8,
+    "success": 8,
+    "success_rate": 1.0,
+    "llm_calls_mean": 2.125,
+    "llm_failures_total": 0,
+    "tool_calls_mean": 5.125,
+    "steps_mean": 7.25,
+    "input_tokens_mean": 1077.375,
+    "output_tokens_mean": 277.375,
+    "cost_usd_mean": 0.007393,
+    "cost_usd_total": 0.0591,
+    "latency_ms": {
+     "n": 8,
+     "mean": 3083.294,
+     "p50": 2762.305,
+     "p95": 4976.201,
+     "max": 5780.21
+    },
+    "latency_serial_ms": {
+     "n": 8,
+     "mean": 3130.794,
+     "p50": 2862.305,
+     "p95": 5015.201,
+     "max": 5840.21
+    }
+   },
+   "multi_agent_delegation": {
+    "tasks": 8,
+    "success": 8,
+    "success_rate": 1.0,
+    "llm_calls_mean": 6.125,
+    "llm_failures_total": 0,
+    "tool_calls_mean": 5.125,
+    "steps_mean": 11.25,
+    "input_tokens_mean": 1931.5,
+    "output_tokens_mean": 396.25,
+    "cost_usd_mean": 0.011738,
+    "cost_usd_total": 0.0939,
+    "latency_ms": {
+     "n": 8,
+     "mean": 5845.21,
+     "p50": 5675.355,
+     "p95": 7860.086,
+     "max": 8156.14
+    },
+    "latency_serial_ms": {
+     "n": 8,
+     "mean": 7663.281,
+     "p50": 6665.05,
+     "p95": 12818.498,
+     "max": 13893.81
+    }
+   }
+  }
+ }
+}

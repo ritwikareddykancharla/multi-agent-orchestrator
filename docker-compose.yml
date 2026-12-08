@@ -1,0 +1,24 @@
+# Unbuilt and untested: Docker is not installed on the machine this was written on.
+services:
+  orchestrator:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ORCH_DATA_DIR: /data
+      ORCH_AGENTS_PER_ROLE: "2"
+      ORCH_POOL: process
+    volumes:
+      - orchestrator-data:/data
+
+  # docker compose run --rm bench
+  bench:
+    build: .
+    profiles: ["bench"]
+    command: ["uv", "run", "--no-dev", "python", "bench/run_benchmark.py"]
+    volumes:
+      - ./bench/results:/app/bench/results
+      - ./ui/data:/app/ui/data
+
+volumes:
+  orchestrator-data:

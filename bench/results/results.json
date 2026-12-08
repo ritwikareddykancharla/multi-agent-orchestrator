@@ -1,0 +1,909 @@
+{
+ "meta": {
+  "generated_at": "2026-12-08T16:26:10Z",
+  "python": "3.13.15",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "dataset": {
+   "path": "bench/dataset/tasks.json",
+   "seed": 20261208,
+   "tasks": 200,
+   "nodes": 1464
+  },
+  "config": {
+   "agents": "6 worker processes: 2 retriever, 2 analyst, 2 writer",
+   "baseline_agents": "1 worker process",
+   "tool_latency_ms": 5.0,
+   "node_timeout_ms": 250.0,
+   "max_attempts": 4,
+   "baseline_max_restarts": 3,
+   "backoff": "20 ms base, factor 2, 25% jitter, 500 ms cap"
+  },
+  "model_note": "Fault and load results involve no model. Planner results use the scripted model (deterministic simulation)."
+ },
+ "fault_scenarios": {
+  "none": {
+   "description": "No fault. Reference run.",
+   "orchestrator": {
+    "workflows": 200,
+    "completed": 200,
+    "completion_rate": 1.0,
+    "exactly_once_correct": 200,
+    "exactly_once_correct_rate": 1.0,
+    "recoverable_workflows": 200,
+    "recoverable_completed": 200,
+    "unrecoverable_workflows": 0,
+    "unrecoverable_failed_cleanly": 0,
+    "nodes_total": 1464,
+    "node_executions": 1464,
+    "reexecuted_nodes_total": 0,
+    "reexecuted_nodes_mean": 0.0,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 314,
+    "recovery_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "detect_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 35.097,
+     "p50": 33.579,
+     "p95": 54.036,
+     "max": 70.001
+    }
+   },
+   "baseline": {
+    "workflows": 200,
+    "completed": 200,
+    "completion_rate": 1.0,
+    "exactly_once_correct": 200,
+    "exactly_once_correct_rate": 1.0,
+    "recoverable_workflows": 200,
+    "recoverable_completed": 200,
+    "unrecoverable_workflows": 0,
+    "unrecoverable_failed_cleanly": 0,
+    "nodes_total": 1464,
+    "node_executions": 1464,
+    "reexecuted_nodes_total": 0,
+    "reexecuted_nodes_mean": 0.0,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 314,
+    "recovery_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "detect_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 46.821,
+     "p50": 46.915,
+     "p95": 75.909,
+     "max": 89.713
+    }
+   }
+  },
+  "kill": {
+   "description": "SIGKILL delivered to the agent process inside one node, either before the tool call or after its side effect is committed but before the result is reported.",
+   "orchestrator": {
+    "workflows": 200,
+    "completed": 200,
+    "completion_rate": 1.0,
+    "exactly_once_correct": 200,
+    "exactly_once_correct_rate": 1.0,
+    "recoverable_workflows": 200,
+    "recoverable_completed": 200,
+    "unrecoverable_workflows": 0,
+    "unrecoverable_failed_cleanly": 0,
+    "nodes_total": 1464,
+    "node_executions": 1664,
+    "reexecuted_nodes_total": 200,
+    "reexecuted_nodes_mean": 1.0,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 314,
+    "recovery_ms": {
+     "n": 200,
+     "mean": 13.279,
+     "p50": 12.82,
+     "p95": 19.985,
+     "max": 28.416
+    },
+    "detect_ms": {
+     "n": 200,
+     "mean": 4.91,
+     "p50": 4.524,
+     "p95": 7.642,
+     "max": 16.026
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 46.649,
+     "p50": 44.639,
+     "p95": 69.051,
+     "max": 108.326
+    }
+   },
+   "baseline": {
+    "workflows": 200,
+    "completed": 200,
+    "completion_rate": 1.0,
+    "exactly_once_correct": 172,
+    "exactly_once_correct_rate": 0.86,
+    "recoverable_workflows": 200,
+    "recoverable_completed": 200,
+    "unrecoverable_workflows": 0,
+    "unrecoverable_failed_cleanly": 0,
+    "nodes_total": 1464,
+    "node_executions": 2302,
+    "reexecuted_nodes_total": 838,
+    "reexecuted_nodes_mean": 4.19,
+    "completed_nodes_rerun_total": 638,
+    "duplicate_side_effects": 43,
+    "workflows_with_duplicates": 28,
+    "records_written": 357,
+    "recovery_ms": {
+     "n": 200,
+     "mean": 160.855,
+     "p50": 155.492,
+     "p95": 212.854,
+     "max": 253.975
+    },
+    "detect_ms": {
+     "n": 200,
+     "mean": 4.545,
+     "p50": 4.027,
+     "p95": 7.195,
+     "max": 17.935
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 205.624,
+     "p50": 201.586,
+     "p95": 278.831,
+     "max": 330.016
+    }
+   }
+  },
+  "hang": {
+   "description": "One tool call blocks for 30 s, far past the 0.25 s node timeout. In 10% of workflows the hang repeats on every attempt and cannot be recovered.",
+   "orchestrator": {
+    "workflows": 200,
+    "completed": 177,
+    "completion_rate": 0.885,
+    "exactly_once_correct": 177,
+    "exactly_once_correct_rate": 0.885,
+    "recoverable_workflows": 177,
+    "recoverable_completed": 177,
+    "unrecoverable_workflows": 23,
+    "unrecoverable_failed_cleanly": 23,
+    "nodes_total": 1464,
+    "node_executions": 1666,
+    "reexecuted_nodes_total": 246,
+    "reexecuted_nodes_mean": 1.23,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 289,
+    "recovery_ms": {
+     "n": 177,
+     "mean": 283.173,
+     "p50": 282.711,
+     "p95": 292.137,
+     "max": 352.893
+    },
+    "detect_ms": {
+     "n": 177,
+     "mean": 253.545,
+     "p50": 254.271,
+     "p95": 259.399,
+     "max": 312.642
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 423.991,
+     "p50": 320.435,
+     "p95": 1191.604,
+     "max": 1276.07
+    }
+   },
+   "baseline": {
+    "workflows": 200,
+    "completed": 177,
+    "completion_rate": 0.885,
+    "exactly_once_correct": 149,
+    "exactly_once_correct_rate": 0.745,
+    "recoverable_workflows": 177,
+    "recoverable_completed": 177,
+    "unrecoverable_workflows": 23,
+    "unrecoverable_failed_cleanly": 19,
+    "nodes_total": 1464,
+    "node_executions": 2463,
+    "reexecuted_nodes_total": 1062,
+    "reexecuted_nodes_mean": 5.31,
+    "completed_nodes_rerun_total": 816,
+    "duplicate_side_effects": 59,
+    "workflows_with_duplicates": 32,
+    "records_written": 338,
+    "recovery_ms": {
+     "n": 177,
+     "mean": 412.491,
+     "p50": 402.834,
+     "p95": 524.446,
+     "max": 586.588
+    },
+    "detect_ms": {
+     "n": 177,
+     "mean": 253.09,
+     "p50": 254.106,
+     "p95": 259.314,
+     "max": 278.888
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 577.888,
+     "p50": 456.221,
+     "p95": 1488.5,
+     "max": 1836.329
+    }
+   }
+  },
+  "malformed": {
+   "description": "One tool returns truncated JSON instead of its output object, for 1 or 2 attempts. In 10% of workflows it does so on every attempt and cannot be recovered.",
+   "orchestrator": {
+    "workflows": 200,
+    "completed": 188,
+    "completion_rate": 0.94,
+    "exactly_once_correct": 188,
+    "exactly_once_correct_rate": 0.94,
+    "recoverable_workflows": 188,
+    "recoverable_completed": 188,
+    "unrecoverable_workflows": 12,
+    "unrecoverable_failed_cleanly": 12,
+    "nodes_total": 1464,
+    "node_executions": 1775,
+    "reexecuted_nodes_total": 330,
+    "reexecuted_nodes_mean": 1.65,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 305,
+    "recovery_ms": {
+     "n": 188,
+     "mean": 57.524,
+     "p50": 78.558,
+     "p95": 81.187,
+     "max": 83.0
+    },
+    "detect_ms": {
+     "n": 188,
+     "mean": 0.281,
+     "p50": 0.205,
+     "p95": 0.57,
+     "max": 2.825
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 98.597,
+     "p50": 103.12,
+     "p95": 177.422,
+     "max": 221.389
+    }
+   },
+   "baseline": {
+    "workflows": 200,
+    "completed": 188,
+    "completion_rate": 0.94,
+    "exactly_once_correct": 134,
+    "exactly_once_correct_rate": 0.67,
+    "recoverable_workflows": 188,
+    "recoverable_completed": 188,
+    "unrecoverable_workflows": 12,
+    "unrecoverable_failed_cleanly": 8,
+    "nodes_total": 1464,
+    "node_executions": 2916,
+    "reexecuted_nodes_total": 1484,
+    "reexecuted_nodes_mean": 7.42,
+    "completed_nodes_rerun_total": 1154,
+    "duplicate_side_effects": 137,
+    "workflows_with_duplicates": 58,
+    "records_written": 440,
+    "recovery_ms": {
+     "n": 188,
+     "mean": 44.73,
+     "p50": 34.743,
+     "p95": 123.446,
+     "max": 138.73
+    },
+    "detect_ms": {
+     "n": 188,
+     "mean": 0.188,
+     "p50": 0.175,
+     "p95": 0.304,
+     "max": 0.795
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 92.021,
+     "p50": 79.488,
+     "p95": 192.416,
+     "max": 231.545
+    }
+   }
+  },
+  "cycle": {
+   "description": "One extra dependency edge is added so the workflow contains a cycle. No valid execution exists; the correct behaviour is to reject it without side effects.",
+   "orchestrator": {
+    "workflows": 200,
+    "completed": 0,
+    "completion_rate": 0.0,
+    "exactly_once_correct": 0,
+    "exactly_once_correct_rate": 0.0,
+    "recoverable_workflows": 0,
+    "recoverable_completed": 0,
+    "unrecoverable_workflows": 200,
+    "unrecoverable_failed_cleanly": 200,
+    "nodes_total": 1464,
+    "node_executions": 0,
+    "reexecuted_nodes_total": 0,
+    "reexecuted_nodes_mean": 0.0,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 0,
+    "recovery_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "detect_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 4.083,
+     "p50": 3.128,
+     "p95": 7.526,
+     "max": 36.803
+    },
+    "cycles_detected": 200,
+    "workflows_with_partial_side_effects": 0,
+    "nodes_executed_before_stop": 0
+   },
+   "baseline": {
+    "workflows": 200,
+    "completed": 0,
+    "completion_rate": 0.0,
+    "exactly_once_correct": 0,
+    "exactly_once_correct_rate": 0.0,
+    "recoverable_workflows": 0,
+    "recoverable_completed": 0,
+    "unrecoverable_workflows": 200,
+    "unrecoverable_failed_cleanly": 200,
+    "nodes_total": 1464,
+    "node_executions": 642,
+    "reexecuted_nodes_total": 0,
+    "reexecuted_nodes_mean": 0.0,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 63,
+    "recovery_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "detect_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 20.198,
+     "p50": 13.941,
+     "p95": 52.64,
+     "max": 66.182
+    },
+    "cycles_detected": 0,
+    "workflows_with_partial_side_effects": 44,
+    "nodes_executed_before_stop": 642
+   }
+  },
+  "coordinator_crash": {
+   "description": "The coordinator process state is discarded after k checkpoints, then a new coordinator resumes from the store. The baseline supervisor is stopped after k nodes and run again.",
+   "orchestrator": {
+    "workflows": 200,
+    "completed": 200,
+    "completion_rate": 1.0,
+    "exactly_once_correct": 200,
+    "exactly_once_correct_rate": 1.0,
+    "recoverable_workflows": 200,
+    "recoverable_completed": 200,
+    "unrecoverable_workflows": 0,
+    "unrecoverable_failed_cleanly": 0,
+    "nodes_total": 1464,
+    "node_executions": 1564,
+    "reexecuted_nodes_total": 100,
+    "reexecuted_nodes_mean": 0.5,
+    "completed_nodes_rerun_total": 0,
+    "duplicate_side_effects": 0,
+    "workflows_with_duplicates": 0,
+    "records_written": 314,
+    "recovery_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "detect_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 35.813,
+     "p50": 33.99,
+     "p95": 55.561,
+     "max": 65.431
+    },
+    "resume_to_done_ms": {
+     "n": 200,
+     "mean": 18.204,
+     "p50": 15.402,
+     "p95": 36.733,
+     "max": 42.052
+    }
+   },
+   "baseline": {
+    "workflows": 200,
+    "completed": 200,
+    "completion_rate": 1.0,
+    "exactly_once_correct": 183,
+    "exactly_once_correct_rate": 0.915,
+    "recoverable_workflows": 200,
+    "recoverable_completed": 200,
+    "unrecoverable_workflows": 0,
+    "unrecoverable_failed_cleanly": 0,
+    "nodes_total": 1464,
+    "node_executions": 2236,
+    "reexecuted_nodes_total": 772,
+    "reexecuted_nodes_mean": 3.86,
+    "completed_nodes_rerun_total": 772,
+    "duplicate_side_effects": 22,
+    "workflows_with_duplicates": 17,
+    "records_written": 336,
+    "recovery_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "detect_ms": {
+     "n": 0,
+     "mean": null,
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "duration_ms": {
+     "n": 200,
+     "mean": 69.457,
+     "p50": 67.043,
+     "p95": 124.014,
+     "max": 167.167
+    },
+    "resume_to_done_ms": {
+     "n": 200,
+     "mean": 45.486,
+     "p50": 44.494,
+     "p95": 73.501,
+     "max": 108.834
+    }
+   }
+  }
+ },
+ "load": {
+  "no_faults": {
+   "workflows": 200,
+   "completed": 200,
+   "completion_rate": 1.0,
+   "exactly_once_correct": 200,
+   "exactly_once_correct_rate": 1.0,
+   "recoverable_workflows": 200,
+   "recoverable_completed": 200,
+   "unrecoverable_workflows": 0,
+   "unrecoverable_failed_cleanly": 0,
+   "nodes_total": 1464,
+   "node_executions": 1464,
+   "reexecuted_nodes_total": 0,
+   "reexecuted_nodes_mean": 0.0,
+   "completed_nodes_rerun_total": 0,
+   "duplicate_side_effects": 0,
+   "workflows_with_duplicates": 0,
+   "records_written": 314,
+   "recovery_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "max": null
+   },
+   "detect_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "max": null
+   },
+   "duration_ms": {
+    "n": 200,
+    "mean": 1704.75,
+    "p50": 1820.16,
+    "p95": 2560.61,
+    "max": 2695.585
+   },
+   "concurrent_workflows": 200,
+   "agents": 6,
+   "fault_mix": {
+    "kill": 0,
+    "malformed": 0,
+    "hang": 0,
+    "none": 200
+   },
+   "wall_s": 3.258,
+   "workflows_per_s": 61.39,
+   "node_executions_per_s": 449.35
+  },
+  "mixed_faults": {
+   "workflows": 200,
+   "completed": 196,
+   "completion_rate": 0.98,
+   "exactly_once_correct": 196,
+   "exactly_once_correct_rate": 0.98,
+   "recoverable_workflows": 196,
+   "recoverable_completed": 196,
+   "unrecoverable_workflows": 4,
+   "unrecoverable_failed_cleanly": 4,
+   "nodes_total": 1464,
+   "node_executions": 1603,
+   "reexecuted_nodes_total": 143,
+   "reexecuted_nodes_mean": 0.715,
+   "completed_nodes_rerun_total": 0,
+   "duplicate_side_effects": 0,
+   "workflows_with_duplicates": 0,
+   "records_written": 311,
+   "recovery_ms": {
+    "n": 106,
+    "mean": 66.642,
+    "p50": 33.239,
+    "p95": 279.147,
+    "max": 362.528
+   },
+   "detect_ms": {
+    "n": 106,
+    "mean": 22.319,
+    "p50": 3.844,
+    "p95": 248.39,
+    "max": 255.974
+   },
+   "duration_ms": {
+    "n": 200,
+    "mean": 3152.611,
+    "p50": 3161.249,
+    "p95": 4849.891,
+    "max": 5847.018
+   },
+   "concurrent_workflows": 200,
+   "agents": 6,
+   "fault_mix": {
+    "kill": 50,
+    "malformed": 50,
+    "hang": 10,
+    "none": 90
+   },
+   "wall_s": 6.655,
+   "workflows_per_s": 30.05,
+   "node_executions_per_s": 240.87
+  }
+ },
+ "planners": {
+  "model": "scripted model (deterministic simulation)",
+  "simulated": true,
+  "label": "scripted model (deterministic simulation)",
+  "note": "Success, tokens, cost and latency here come from a seeded simulation of model behaviour. They compare the structure of the strategies under identical per-decision error rates; they say nothing about any real model.",
+  "scripted_params": {
+   "seed": 20261208,
+   "wrong_rate": 0.06,
+   "error_rate": 0.03,
+   "critic_detect_rate": 0.75,
+   "critic_false_positive_rate": 0.02,
+   "token_estimate": "ceil(characters / 4)",
+   "latency_model_ms": "300 + 0.02 * input_tokens + 12 * output_tokens"
+  },
+  "price_usd_per_1m_tokens": {
+   "input": 3.0,
+   "output": 15.0
+  },
+  "tool_latency_model_ms": {
+   "lookup": 40,
+   "compute": 5,
+   "write_record": 60
+  },
+  "tasks": 200,
+  "strategies": {
+   "react": {
+    "tasks": 200,
+    "success": 172,
+    "success_rate": 0.86,
+    "llm_calls_mean": 8.75,
+    "llm_failures_total": 46,
+    "tool_calls_mean": 7.52,
+    "steps_mean": 16.27,
+    "input_tokens_mean": 4028.75,
+    "output_tokens_mean": 341.795,
+    "cost_usd_mean": 0.017213,
+    "cost_usd_total": 3.4426,
+    "latency_ms": {
+     "n": 200,
+     "mean": 6975.915,
+     "p50": 7159.4,
+     "p95": 10767.511,
+     "max": 12163.2
+    },
+    "latency_serial_ms": {
+     "n": 200,
+     "mean": 6975.915,
+     "p50": 7159.4,
+     "p95": 10767.511,
+     "max": 12163.2
+    }
+   },
+   "planner_executor": {
+    "tasks": 200,
+    "success": 170,
+    "success_rate": 0.85,
+    "llm_calls_mean": 1.29,
+    "llm_failures_total": 8,
+    "tool_calls_mean": 7.57,
+    "steps_mean": 8.86,
+    "input_tokens_mean": 468.815,
+    "output_tokens_mean": 194.315,
+    "cost_usd_mean": 0.004321,
+    "cost_usd_total": 0.8642,
+    "latency_ms": {
+     "n": 200,
+     "mean": 2833.381,
+     "p50": 2415.47,
+     "p95": 6384.006,
+     "max": 12594.32
+    },
+    "latency_serial_ms": {
+     "n": 200,
+     "mean": 2921.181,
+     "p50": 2519.01,
+     "p95": 6542.427,
+     "max": 12724.32
+    }
+   },
+   "reflection": {
+    "tasks": 200,
+    "success": 190,
+    "success_rate": 0.95,
+    "llm_calls_mean": 3.015,
+    "llm_failures_total": 15,
+    "tool_calls_mean": 7.39,
+    "steps_mean": 10.405,
+    "input_tokens_mean": 1470.71,
+    "output_tokens_mean": 267.6,
+    "cost_usd_mean": 0.008426,
+    "cost_usd_total": 1.6852,
+    "latency_ms": {
+     "n": 200,
+     "mean": 4244.614,
+     "p50": 3240.53,
+     "p95": 9217.469,
+     "max": 17838.68
+    },
+    "latency_serial_ms": {
+     "n": 200,
+     "mean": 4329.664,
+     "p50": 3388.62,
+     "p95": 9294.661,
+     "max": 18048.68
+    }
+   },
+   "multi_agent_delegation": {
+    "tasks": 200,
+    "success": 198,
+    "success_rate": 0.99,
+    "llm_calls_mean": 9.42,
+    "llm_failures_total": 52,
+    "tool_calls_mean": 7.35,
+    "steps_mean": 16.77,
+    "input_tokens_mean": 2451.88,
+    "output_tokens_mean": 316.865,
+    "cost_usd_mean": 0.012109,
+    "cost_usd_total": 2.4217,
+    "latency_ms": {
+     "n": 200,
+     "mean": 5132.075,
+     "p50": 4937.0,
+     "p95": 7876.246,
+     "max": 9440.22
+    },
+    "latency_serial_ms": {
+     "n": 200,
+     "mean": 6832.468,
+     "p50": 6818.04,
+     "p95": 10973.961,
+     "max": 11755.78
+    }
+   }
+  },
+  "sensitivity_to_wrong_rate": [
+   {
+    "wrong_rate": 0.0,
+    "react": {
+     "success_rate": 1.0,
+     "cost_usd_mean": 0.016746
+    },
+    "planner_executor": {
+     "success_rate": 1.0,
+     "cost_usd_mean": 0.003371
+    },
+    "reflection": {
+     "success_rate": 1.0,
+     "cost_usd_mean": 0.005829
+    },
+    "multi_agent_delegation": {
+     "success_rate": 1.0,
+     "cost_usd_mean": 0.011107
+    }
+   },
+   {
+    "wrong_rate": 0.03,
+    "react": {
+     "success_rate": 0.95,
+     "cost_usd_mean": 0.016986
+    },
+    "planner_executor": {
+     "success_rate": 0.905,
+     "cost_usd_mean": 0.003815
+    },
+    "reflection": {
+     "success_rate": 0.99,
+     "cost_usd_mean": 0.007341
+    },
+    "multi_agent_delegation": {
+     "success_rate": 1.0,
+     "cost_usd_mean": 0.011598
+    }
+   },
+   {
+    "wrong_rate": 0.06,
+    "react": {
+     "success_rate": 0.86,
+     "cost_usd_mean": 0.017213
+    },
+    "planner_executor": {
+     "success_rate": 0.85,
+     "cost_usd_mean": 0.004321
+    },
+    "reflection": {
+     "success_rate": 0.95,
+     "cost_usd_mean": 0.008426
+    },
+    "multi_agent_delegation": {
+     "success_rate": 0.99,
+     "cost_usd_mean": 0.012109
+    }
+   },
+   {
+    "wrong_rate": 0.12,
+    "react": {
+     "success_rate": 0.735,
+     "cost_usd_mean": 0.017779
+    },
+    "planner_executor": {
+     "success_rate": 0.685,
+     "cost_usd_mean": 0.005129
+    },
+    "reflection": {
+     "success_rate": 0.905,
+     "cost_usd_mean": 0.01041
+    },
+    "multi_agent_delegation": {
+     "success_rate": 0.925,
+     "cost_usd_mean": 0.013176
+    }
+   }
+  ]
+ },
+ "recorded_traces": {
+  "task_id": "t003",
+  "traces": [
+   {
+    "name": "trace_orchestrator_kill",
+    "system": "orchestrator",
+    "scenario": "kill",
+    "file": "trace_orchestrator_kill.json"
+   },
+   {
+    "name": "trace_baseline_kill",
+    "system": "baseline",
+    "scenario": "kill",
+    "file": "trace_baseline_kill.json"
+   },
+   {
+    "name": "trace_orchestrator_hang",
+    "system": "orchestrator",
+    "scenario": "hang",
+    "file": "trace_orchestrator_hang.json"
+   },
+   {
+    "name": "trace_orchestrator_malformed",
+    "system": "orchestrator",
+    "scenario": "malformed",
+    "file": "trace_orchestrator_malformed.json"
+   },
+   {
+    "name": "trace_orchestrator_coordinator_crash",
+    "system": "orchestrator",
+    "scenario": "coordinator_crash",
+    "file": "trace_orchestrator_coordinator_crash.json"
+   },
+   {
+    "name": "trace_orchestrator_cycle",
+    "system": "orchestrator",
+    "scenario": "cycle",
+    "file": "trace_orchestrator_cycle.json"
+   },
+   {
+    "name": "trace_baseline_cycle",
+    "system": "baseline",
+    "scenario": "cycle",
+    "file": "trace_baseline_cycle.json"
+   }
+  ]
+ }
+}

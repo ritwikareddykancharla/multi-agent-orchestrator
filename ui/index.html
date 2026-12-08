@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-agent workflow orchestrator</title>
+<meta name="description" content="A coordinator that runs task DAGs across specialist agent processes, with checkpointing after every node and recovery from killed agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>Multi-agent workflow orchestrator</h1>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme">Dark theme</button>
+  </div>
+  <p class="lede">A coordinator plans a task as a dependency graph and hands each node to a specialist agent
+  running in its own process. It writes a checkpoint after every node, so when an agent is killed only the
+  interrupted node runs again. Written from scratch in Python, without an agent framework.</p>
+  <p class="lede facts" id="facts"></p>
+</header>
+
+<main>
+<section id="replay" aria-labelledby="replay-h">
+  <div class="section-head">
+    <h2 id="replay-h">Recorded run</h2>
+    <p>Each recording is a real run of one 10-node task from the benchmark set. Drag the time slider or press play.</p>
+  </div>
+  <div class="controls">
+    <div class="tabs" id="trace-tabs" role="tablist" aria-label="Recorded runs"></div>
+  </div>
+  <div class="stage">
+    <div class="stage-main">
+      <div class="trace-summary" id="trace-summary"></div>
+      <div class="dag-wrap"><svg id="dag" role="img" aria-label="Workflow graph with node states at the selected time"></svg></div>
+      <div class="legend" id="legend"></div>
+      <h3 class="lanes-title">Agents over time</h3>
+      <div class="lanes-wrap"><svg id="lanes" role="img" aria-label="Which agent ran which node over time"></svg></div>
+      <div class="scrub">
+        <button id="play" type="button">Play</button>
+        <input id="time" type="range" min="0" max="1000" value="0" step="1" aria-label="Time in the recorded run">
+        <output id="clock" for="time">0.0 ms</output>
+      </div>
+      <div class="jumps" id="jumps"></div>
+    </div>
+    <aside class="log" aria-label="Events up to the selected time">
+      <h3>Event log</h3>
+      <ol id="log"></ol>
+    </aside>
+  </div>
+</section>
+
+<section id="results" aria-labelledby="results-h">
+  <div class="section-head">
+    <h2 id="results-h">Results against the baseline</h2>
+    <p id="results-note"></p>
+  </div>
+  <div class="table-scroll"><table id="fault-table"></table></div>
+  <div class="split">
+    <div>
+      <h3>Dependency cycle</h3>
+      <div class="table-scroll"><table id="cycle-table"></table></div>
+    </div>
+    <div>
+      <h3>Load test: all workflows submitted at once</h3>
+      <div class="table-scroll"><table id="load-table"></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="planners" aria-labelledby="planners-h">
+  <div class="section-head">
+    <h2 id="planners-h">Planning strategies on the same tasks</h2>
+    <p>Four strategies implement one interface and run the same task set. They differ in how many model calls they make,
+    how much context each call carries, and whether a second opinion checks a step before it runs.</p>
+  </div>
+  <div class="source-flag simulated" id="scripted-flag"></div>
+  <div class="table-scroll"><table id="planner-table"></table></div>
+  <h3>Success rate as the simulated per-decision error rate changes</h3>
+  <div class="table-scroll"><table id="sens-table"></table></div>
+  <div class="source-flag real" id="bedrock-flag"></div>
+  <div class="table-scroll"><table id="bedrock-table"></table></div>
+</section>
+
+<section id="arch" aria-labelledby="arch-h">
+  <div class="section-head">
+    <h2 id="arch-h">How it is built</h2>
+  </div>
+  <div class="arch-scroll">
+  <svg id="arch-svg" viewBox="0 0 980 430" role="img" aria-label="Architecture: API and planners submit a DAG to the coordinator, which delegates nodes to agent processes and checkpoints to SQLite">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+      <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-r"/></marker>
+    </defs>
+    <g class="box"><rect x="20" y="30" width="170" height="64" rx="6"/><text x="105" y="57">HTTP API</text><text x="105" y="77" class="sub">FastAPI, static UI</text></g>
+    <g class="box"><rect x="20" y="130" width="170" height="104" rx="6"/><text x="105" y="157">Planning strategies</text><text x="105" y="177" class="sub">ReAct, planner-executor,</text><text x="105" y="194" class="sub">reflection, delegation</text><text x="105" y="217" class="sub">one interface</text></g>
+    <g class="box"><rect x="20" y="270" width="170" height="64" rx="6"/><text x="105" y="297">LLMClient</text><text x="105" y="317" class="sub">Bedrock or scripted</text></g>
+    <g class="box strong"><rect x="270" y="30" width="250" height="204" rx="6"/><text x="395" y="57">Coordinator</text>
+      <text x="395" y="84" class="sub">dependency scheduler</text><text x="395" y="104" class="sub">per-node timeouts</text><text x="395" y="124" class="sub">retries with backoff</text>
+      <text x="395" y="144" class="sub">deadlock detection</text><text x="395" y="164" class="sub">message router</text><text x="395" y="184" class="sub">checkpoint after every node</text><text x="395" y="210" class="sub">single-threaded event loop</text></g>
+    <g class="box"><rect x="270" y="290" width="250" height="110" rx="6"/><text x="395" y="317">SQLite store</text><text x="395" y="340" class="sub">workflows, checkpoints,</text><text x="395" y="357" class="sub">shared state, events, messages</text><text x="395" y="382" class="sub">WAL, one transaction per checkpoint</text></g>
+    <g class="box"><rect x="610" y="30" width="170" height="204" rx="6"/><text x="695" y="57">Agent processes</text>
+      <text x="695" y="88" class="sub">retriever × 2</text><text x="695" y="110" class="sub">analyst × 2</text><text x="695" y="132" class="sub">writer × 2</text><text x="695" y="166" class="sub">one pipe each</text><text x="695" y="186" class="sub">dead agent is replaced</text><text x="695" y="206" class="sub">by a new process</text></g>
+    <g class="box"><rect x="830" y="80" width="130" height="104" rx="6"/><text x="895" y="107">Mock backend</text><text x="895" y="130" class="sub">reference table</text><text x="895" y="148" class="sub">record table</text><text x="895" y="170" class="sub">idempotency keys</text></g>
+    <path class="wire" d="M190 62H268" marker-end="url(#ah)"/><text class="wl" x="229" y="54">DAG</text>
+    <path class="wire" d="M190 170H268" marker-end="url(#ah)"/><text class="wl" x="229" y="162">plan</text>
+    <path class="wire" d="M105 234V268" marker-end="url(#ah)"/>
+    <path class="wire" d="M520 80H608" marker-end="url(#ah)"/><text class="wl" x="564" y="72">ASSIGN</text>
+    <path class="wire" d="M608 130H522" marker-end="url(#ah)"/><text class="wl" x="564" y="122">RESULT, ERROR</text>
+    <path class="wire fail" d="M608 190H522" marker-end="url(#ahr)"/><text class="wl fail" x="564" y="182">process exit</text>
+    <path class="wire" d="M395 234V288" marker-end="url(#ah)"/><text class="wl" x="447" y="266">checkpoint</text>
+    <path class="wire" d="M695 234V345H522" marker-end="url(#ah)"/><text class="wl" x="640" y="337">read inputs</text>
+    <path class="wire" d="M780 132H828" marker-end="url(#ah)"/>
+  </svg>
+  </div>
+  <ol class="recovery">
+    <li><strong>An agent dies inside a node.</strong> The coordinator watches every agent process. The exit is seen within a few milliseconds; a hung tool is caught by the node timeout and the process is killed.</li>
+    <li><strong>The node goes back to pending.</strong> Completed nodes are not touched: their outputs were committed with their checkpoints.</li>
+    <li><strong>Another agent of the same role takes it.</strong> A replacement process starts in the background. Tool errors and timeouts wait out an exponential backoff first.</li>
+    <li><strong>The write is applied once.</strong> Each write carries the key <code>workflow:node</code>. If the first agent had already written before it died, the second attempt finds the key and changes nothing.</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <p id="foot"></p>
+  <p>Fault, recovery, duplicate and load numbers are measurements of this code on real worker processes; no model is involved.
+  Planner rows marked "scripted model" come from a deterministic simulation and say nothing about a real model.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

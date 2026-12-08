@@ -1,0 +1,42 @@
+[project]
+name = "multi-agent-orchestrator"
+version = "0.1.0"
+description = "Multi-agent workflow orchestrator: DAG scheduling, checkpointing, recovery, and four planning strategies behind one interface."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.44.20",
+    "fastapi>=0.165.2",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "botocore[crt]>=1.44.20",
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orchestrator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests", "bench"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"bench/*" = ["E501"]  # long markdown and description strings
+"doc/*" = ["E501", "I001"]  # diagram generator: long coordinate lines; excal.py is a shared helper
