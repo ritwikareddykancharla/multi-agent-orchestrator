@@ -174,16 +174,16 @@ Tasks solved as the simulated per-decision error rate changes (scripted model, d
 
 ### Planner comparison: real model on Amazon Bedrock
 
-Model `us.anthropic.claude-sonnet-4-6`, region `us-west-2`, temperature 0, one run per task, on 8 tasks from a subset of the same dataset (taken from every 6th task, 0 model calls in total failed or returned unparseable JSON and were retried). Total spend $0.31. Token counts and call latency are as reported by Bedrock; latency for the strategies that run steps in parallel is the critical path over measured call latencies, because the benchmark issued calls one at a time. Source: `bench/results/results_bedrock.json`, generated 2026-12-08T17:12:55Z.
+Model `us.anthropic.claude-sonnet-4-6`, region `us-west-2`, temperature 0, one run per task, on 39 tasks from a subset of the same dataset (taken from every 5th task, 15 model calls in total failed or returned unparseable JSON and were retried). Total spend $2.36. Token counts and call latency are as reported by Bedrock; latency for the strategies that run steps in parallel is the critical path over measured call latencies, because the benchmark issued calls one at a time. Source: `bench/results/results_bedrock.json`, generated 2026-12-08T18:43:18Z.
 
 | Strategy | Tasks solved | Model calls / task | Tool calls / task | Steps / task | Input tokens | Output tokens | Cost / task (USD) | Latency p50 (ms) | Latency mean (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ReAct | 8 / 8 (100.0%) | 6.12 | 5.12 | 11.25 | 3,243 | 359 | 0.0151 | 7,206 | 8,396 |
-| Planner-executor | 8 / 8 (100.0%) | 1.00 | 5.12 | 6.12 | 405 | 207 | 0.0043 | 1,520 | 1,716 |
-| Reflection loop | 8 / 8 (100.0%) | 2.12 | 5.12 | 7.25 | 1,077 | 277 | 0.0074 | 2,762 | 3,083 |
-| Multi-agent delegation | 8 / 8 (100.0%) | 6.12 | 5.12 | 11.25 | 1,932 | 396 | 0.0117 | 5,675 | 5,845 |
+| ReAct | 36 / 39 (92.3%) | 8.13 | 7.08 | 15.21 | 4,906 | 491 | 0.0221 | 10,389 | 10,688 |
+| Planner-executor | 39 / 39 (100.0%) | 1.03 | 7.15 | 8.18 | 457 | 368 | 0.0069 | 2,473 | 2,602 |
+| Reflection loop | 38 / 39 (97.4%) | 2.31 | 7.15 | 9.46 | 1,383 | 647 | 0.0139 | 4,422 | 5,394 |
+| Multi-agent delegation | 39 / 39 (100.0%) | 8.23 | 7.15 | 15.38 | 2,606 | 653 | 0.0176 | 6,616 | 7,286 |
 
-Only 8 of the 30 requested tasks ran: Bedrock throttled the account for most of the session and the run was stopped on a time limit. The runner is resumable; `bench/run_bedrock.sh` continues from the recorded tasks.
+Only 39 of the 40 requested tasks ran: Bedrock throttled the account for most of the session and the run was stopped on a time limit. The runner is resumable; `bench/run_bedrock.sh` continues from the recorded tasks.
 <!-- RESULTS:END -->
 
 ### Reading the results
